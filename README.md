@@ -167,27 +167,3 @@ python3 -m venv .venv
 ```
 
 The build produces a source archive and a wheel in `dist/`.
-
-## Publish to PyPI
-
-The GitHub Actions workflow `.github/workflows/publish.yml` tests pushes and pull requests on Python 3.10, 3.12, and 3.14.
-It builds and checks both distributions after the tests pass.
-It tests the installed wheel and checks installation with pipx before publication.
-A manual workflow run builds artifacts without publishing.
-A published GitHub release publishes to PyPI unless GitHub marks it as a prerelease.
-
-Before the first release:
-
-1. Host this repository on GitHub.
-2. Sign in to the PyPI account associated with `zakaria1193@gmail.com`.
-3. Register a pending trusted publisher for `fzf-gnat` on PyPI.
-4. Enter the GitHub owner, repository name, workflow filename `publish.yml`, and environment name `pypi`.
-5. Create the `pypi` environment in the GitHub repository.
-
-See the [PyPI trusted publisher instructions](https://docs.pypi.org/trusted-publishers/adding-a-publisher/).
-This method does not require a stored PyPI API token.
-The author email in the package metadata does not authenticate uploads.
-
-For each release, update `version` in `pyproject.toml` and publish a matching GitHub release.
-For version `0.1.0`, use the tag `v0.1.0`.
-PyPI does not permit replacement of an existing release file.
